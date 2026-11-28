@@ -3,13 +3,14 @@
 
 int main() {
     MainMenu menu;
+    
     menu.display();
     switch (menu.userInput) {
         case 1:
             menu.newGame();
             break;
         case 2:
-            menu.loadGame();
+            menu.loadGame("testcsv");
             break;
         case 3:
             std::cout << "Exiting the game...";

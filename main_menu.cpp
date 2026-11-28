@@ -29,9 +29,11 @@ void MainMenu::display() {
 
 void MainMenu::newGame() {
     cout << "Starting new game..." << endl;
-    NewGame game;
-    string username = game.getUsername();
+    NewGame newgame;
+    SaveParser parser;
+    string username = newgame.getNewUsername();
     cout << "Welcome " << username << "!" << endl;
+    parser.generateNewMap(username);
     loadGame(username);
 }
 
@@ -41,4 +43,11 @@ void MainMenu::loadGame() {
 
 void MainMenu::loadGame(const std::string& user) {
     cout << "Loading game for: " << user << "..." << endl;
+    SaveParser parser;
+    parser.findUserMapFile(user);
+    try {
+        parser.displayMap(parser.readMapWallsFromSave(parser.userMapFile));
+    } catch (const std::exception& error) {
+        cerr << "Unable to load game: " << error.what() << endl;
+    }
 }

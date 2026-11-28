@@ -6,7 +6,7 @@ using namespace std;
 
 class NewGame {
     public:
-        string getUsername();
+        string getNewUsername();
     private:
         string username;
         bool usernameIsValid(const string& user);

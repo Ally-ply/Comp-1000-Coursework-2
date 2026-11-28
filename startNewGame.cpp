@@ -5,7 +5,7 @@
 #include <limits>
 using namespace std;
 
-string NewGame::getUsername() {
+string NewGame::getNewUsername() {
     cout << "Enter a username: ";
     
     //Clear any previous leftover input
